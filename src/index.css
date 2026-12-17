@@ -2,9 +2,9 @@
 @import "./theme.css";
 
 @theme {
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.4s ease-out both;
-  --animate-scale-in: scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-scale-in: scale-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 10s ease-in-out infinite;
@@ -23,7 +23,7 @@
     to { opacity: 1; }
   }
   @keyframes scale-in {
-    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    from { opacity: 0; transform: scale(0.97) translateY(10px); }
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
   @keyframes slide-in-right {
@@ -32,11 +32,11 @@
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
   }
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 45%, transparent); }
-    80%, 100% { box-shadow: 0 0 0 14px transparent; }
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent2) 45%, transparent); }
+    80%, 100% { box-shadow: 0 0 0 12px transparent; }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -49,6 +49,30 @@
   @keyframes blink {
     to { visibility: hidden; }
   }
+  @keyframes word-up {
+    from { transform: translateY(105%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes draw-line {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes curtain-up {
+    0% { transform: translateY(100%); }
+    45%, 55% { transform: translateY(0); }
+    100% { transform: translateY(-100%); }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes bar-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 }
 
 @layer base {
@@ -57,17 +81,19 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    font-feature-settings: "ss01", "cv11";
   }
   body {
     @apply bg-canvas font-sans text-ink;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+    background: var(--color-accent3);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline: 2px solid var(--color-accent2);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
@@ -82,52 +108,42 @@
     font-family: var(--font-display);
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
-    line-height: 1.04;
+    line-height: 1.02;
   }
+  /* Small section label: a short apricot rule and plain text, no shouting capitals. */
   .eyebrow {
-    @apply font-mono text-[0.7rem] font-medium tracking-[0.18em] text-accent uppercase;
+    @apply inline-flex items-center gap-2.5 text-sm font-medium text-soft;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent2);
   }
   .hairline {
-    border-color: color-mix(in oklab, var(--color-line) 14%, transparent);
+    border-color: color-mix(in oklab, var(--color-line) 11%, transparent);
   }
   .divide-hairline > * {
-    border-color: color-mix(in oklab, var(--color-line) 14%, transparent);
+    border-color: color-mix(in oklab, var(--color-line) 11%, transparent);
   }
   .panel {
     border-radius: var(--radius-card);
-    border: 1px solid color-mix(in oklab, var(--color-line) 13%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-line) 9%, transparent);
     background: var(--color-surface);
-  }
-  html[data-card='glass'] .panel {
-    background: color-mix(in oklab, var(--color-surface) 78%, transparent);
-    backdrop-filter: blur(14px);
-    box-shadow:
-      0 1px 0 0 color-mix(in oklab, var(--color-ink) 6%, transparent) inset,
-      0 30px 60px -30px rgb(0 0 0 / 0.45);
-  }
-  html[data-card='outline'] .panel {
-    background: color-mix(in oklab, var(--color-surface) 55%, transparent);
-    border-color: color-mix(in oklab, var(--color-line) 22%, transparent);
-  }
-  html[data-card='solid'] .panel {
-    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.35);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 24px 48px -36px rgb(17 33 31 / 0.35);
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-btn border px-2.5 py-1 text-xs font-medium;
-    border-color: color-mix(in oklab, var(--color-line) 16%, transparent);
-    background: color-mix(in oklab, var(--color-raised) 80%, transparent);
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium;
+    border-color: color-mix(in oklab, var(--color-line) 12%, transparent);
+    background: var(--color-surface);
   }
+  /* Kept for the workspace; now a plain accent colour instead of a gradient. */
   .text-gradient {
-    background: linear-gradient(100deg, var(--color-accent), var(--color-accent2) 55%, var(--color-accent3));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-accent);
   }
   .glow {
-    background:
-      radial-gradient(55% 45% at 50% -5%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 70%),
-      radial-gradient(35% 35% at 90% 15%, color-mix(in oklab, var(--color-accent2) 14%, transparent), transparent 70%),
-      radial-gradient(30% 30% at 5% 40%, color-mix(in oklab, var(--color-accent3) 10%, transparent), transparent 70%);
+    background: none;
   }
   .shimmer {
     background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-ink) 10%, transparent), transparent);
@@ -135,23 +151,100 @@
     @apply animate-shimmer;
   }
   .input {
-    @apply w-full rounded-ctl border px-3 py-2 text-sm text-ink outline-none transition placeholder:text-faint;
-    border-color: color-mix(in oklab, var(--color-line) 18%, transparent);
-    background: var(--color-raised);
+    @apply w-full rounded-ctl border px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-faint;
+    border-color: color-mix(in oklab, var(--color-line) 14%, transparent);
+    background: var(--color-surface);
   }
   .input:focus {
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 22%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 14%, transparent);
   }
   .link {
-    @apply text-accent underline-offset-4 hover:underline;
+    @apply text-accent underline decoration-accent2/50 decoration-2 underline-offset-4 transition hover:decoration-accent2;
+  }
+
+  /* Highlighted words: a hand-drawn apricot underline that draws itself in. */
+  .mark {
+    position: relative;
+    white-space: nowrap;
+  }
+  .mark-line {
+    position: absolute;
+    left: -2%;
+    bottom: -0.12em;
+    width: 104%;
+    height: 0.32em;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .mark-line path {
+    fill: none;
+    stroke: var(--color-accent2);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+    animation: draw-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.7s forwards;
+  }
+  .reveal:not([data-in]) .mark-line path {
+    animation: none;
+  }
+  .on-dark .mark-line path {
+    stroke: var(--color-accent2);
+  }
+
+  /* Split headline: each word rises out of a mask. */
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .split-word > span {
+    display: inline-block;
+    animation: word-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+  }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .btn-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-accent2);
+    transform: translateY(101%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-fill:hover::after {
+    transform: none;
+  }
+  .btn-arrow {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px) rotate(-45deg);
+  }
+  .magnetic {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .magnetic[data-mag] {
+    transition: transform 0.12s linear;
   }
 
   /* Scroll reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--d, 0ms);
   }
   .reveal[data-in] {
@@ -160,17 +253,40 @@
   }
   .reveal-left { transform: translateX(-26px); }
   .reveal-right { transform: translateX(26px); }
-  .reveal-zoom { transform: scale(0.95); }
+  .reveal-zoom { transform: scale(0.96) translateY(16px); }
   .reveal-left[data-in], .reveal-right[data-in], .reveal-zoom[data-in] { transform: none; }
 
   .draw path, .draw line, .draw polyline, .draw circle, .draw rect {
     stroke-dasharray: var(--len, 1200);
     stroke-dashoffset: var(--len, 1200);
-    transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1);
     transition-delay: var(--d, 0ms);
   }
   .draw[data-in] path, .draw[data-in] line, .draw[data-in] polyline, .draw[data-in] circle, .draw[data-in] rect {
     stroke-dashoffset: 0;
+  }
+
+  /* Rows that slide in one after another once their parent is revealed. */
+  .stagger > * {
+    opacity: 0;
+  }
+  .stagger[data-in] > * {
+    animation: row-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger[data-in] > *:nth-child(2) { animation-delay: 80ms; }
+  .stagger[data-in] > *:nth-child(3) { animation-delay: 160ms; }
+  .stagger[data-in] > *:nth-child(4) { animation-delay: 240ms; }
+  .stagger[data-in] > *:nth-child(5) { animation-delay: 320ms; }
+  .stagger[data-in] > *:nth-child(6) { animation-delay: 400ms; }
+  .stagger[data-in] > *:nth-child(7) { animation-delay: 480ms; }
+
+  .grow-bar {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  [data-in] .grow-bar, .grow-bar[data-in] {
+    animation: bar-grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 200ms);
   }
 
   /* Pointer spotlight on cards */
@@ -183,9 +299,9 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(320px circle at var(--mx, -100px) var(--my, -100px), color-mix(in oklab, var(--color-accent) 14%, transparent), transparent 60%);
+    background: radial-gradient(360px circle at var(--mx, -100px) var(--my, -100px), color-mix(in oklab, var(--color-accent3) 55%, transparent), transparent 60%);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.35s;
     pointer-events: none;
     z-index: -1;
   }
@@ -194,11 +310,27 @@
   }
 
   .lift {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.35s;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.45s;
   }
   .lift:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    box-shadow: 0 30px 60px -40px rgb(17 33 31 / 0.45);
+  }
+
+  /* Parallax for elements with data-speed (value set by useFx) */
+  [data-speed] {
+    transform: translate3d(0, var(--para, 0px), 0);
+    will-change: transform;
+  }
+
+  /* Faint ruled backdrop used in the hero and dark bands */
+  .ruled {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 6%, transparent) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+  }
+  .on-dark.ruled, .on-dark .ruled {
+    background-image: linear-gradient(to right, rgb(246 242 236 / 0.06) 1px, transparent 1px);
   }
 
   .marquee-mask {
@@ -209,14 +341,102 @@
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--color-line) 25%, transparent) transparent;
   }
+
+  /* Route change: a teal panel rises over the page and lifts away. */
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    background: var(--color-accent);
+    animation: curtain-up 0.9s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  .curtain::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    background: var(--color-accent2);
+  }
+  .page-enter {
+    animation: page-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .page-enter.after-curtain {
+    animation-delay: 0.4s;
+  }
+
+  /* Custom cursor */
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  html.has-cursor input, html.has-cursor textarea, html.has-cursor select, html.has-cursor [contenteditable='true'] { cursor: text !important; }
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-accent2);
+  }
+  .cursor-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
+    display: grid;
+    place-items: center;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s, opacity 0.3s;
+  }
+  .cursor-ring[data-state='hover'] {
+    width: 58px;
+    height: 58px;
+    background: color-mix(in oklab, var(--color-accent2) 16%, transparent);
+    border-color: var(--color-accent2);
+  }
+  .cursor-ring[data-state='label'] {
+    width: 86px;
+    height: 86px;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .cursor-ring[data-state='text'] {
+    width: 2px;
+    height: 26px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    border-color: transparent;
+  }
+  .cursor-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-on-accent);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+  .cursor-ring[data-state='label'] .cursor-label { opacity: 1; transform: none; }
+  html.cursor-on .cursor-ring[data-state='label'] ~ .cursor-dot { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .stagger > * { opacity: 1; transform: none; }
+  .mark-line path { stroke-dashoffset: 0; }
+  .grow-bar { transform: none; }
+  .curtain { display: none; }
 }

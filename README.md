@@ -34,7 +34,7 @@ Requires Node 20 or later.
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — problem, solution, features, workflow, AWS, safeguards, customers, MVP, pricing, team, roadmap, FAQ |
+| `/` | Home: problem, solution, features, workflow, AWS, safeguards, customers, MVP, pricing, team, roadmap, FAQ |
 | `/product` | Core features in detail |
 | `/how-it-works` | Step-by-step workflow |
 | `/use-cases` | Adult wellness manufacturers, Distributors, Specialty retailers |
@@ -48,7 +48,7 @@ Requires Node 20 or later.
 
 ## Editing content
 
-Everything — copy, founders, pricing, AWS services, theme colours and fonts, and the workspace data model — lives in `src/config/business.ts`. After changing the theme there, regenerate `src/theme.css` with the values shown in that file (or edit `src/theme.css` directly).
+Everything (copy, founders, pricing, AWS services, theme colours and fonts, and the workspace data model) lives in `src/config/business.ts`. After changing the theme there, regenerate `src/theme.css` with the values shown in that file (or edit `src/theme.css` directly).
 
 ## Deploying
 

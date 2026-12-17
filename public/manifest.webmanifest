@@ -4,8 +4,8 @@
   "description": "AI product information management software that helps adult wellness manufacturers organize specifications, supplier documents, approved descriptions and catalogue revisions.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f1ee",
-  "theme_color": "#f7f1ee",
+  "background_color": "#f6f2ec",
+  "theme_color": "#f6f2ec",
   "icons": [
     {
       "src": "/favicon.svg",
