@@ -1,4 +1,4 @@
-# WellnessTern — proposed AWS architecture
+# WellnessTern: proposed AWS architecture
 
 WellnessTern uses AWS to read product documentation, maintain trusted product records with full version history, and deliver approved data to every channel.
 
@@ -30,7 +30,7 @@ Maps supplier values to your attribute schema and summarises differences between
 
 **Role:** Store product documents
 
-Keeps every specification, certificate and approved description encrypted and versioned — the evidence behind each product record.
+Keeps every specification, certificate and approved description encrypted and versioned: the evidence behind each product record.
 
 ### Amazon DynamoDB
 
@@ -46,16 +46,16 @@ Orchestrates extraction, runs completeness rules, compares revisions and generat
 
 ## Principles
 
-- **Approved data only** — Only approved versions are exported.
-- **Full version history** — Every change is kept and attributable.
-- **Factual language** — Descriptions stay factual and non-explicit.
+- **Approved data only**. Only approved versions are exported.
+- **Full version history**. Every change is kept and attributable.
+- **Factual language**. Descriptions stay factual and non-explicit.
 
 ## Safeguards
 
-- **Product managers approve** — Every product version is approved by a person before export.
-- **No certifications by AI** — WellnessTern tracks certificates you provide; it doesn’t certify safety or compliance.
-- **Traceable changes** — Every attribute change links to its source document and approver.
-- **Confidential specifications** — Product data is encrypted and shared only with channels you choose.
+- **Product managers approve**. Every product version is approved by a person before export.
+- **No certifications by AI**. WellnessTern tracks certificates you provide; it doesn’t certify safety or compliance.
+- **Traceable changes**. Every attribute change links to its source document and approver.
+- **Confidential specifications**. Product data is encrypted and shared only with channels you choose.
 
 ## MVP scope
 

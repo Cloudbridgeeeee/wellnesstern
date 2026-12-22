@@ -1,22 +1,22 @@
-/* Brand tokens. Deep teal and warm apricot sit opposite each other on the colour wheel,
-   so they balance: teal for calm and trust, apricot for warmth and emphasis. */
+/* Brand tokens for wellnesstern. Deep teal and warm apricot: calm and trust, with warmth for emphasis.
+   Generated from the theme in src/config/business.ts. */
 @theme {
   --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-canvas: #f6f2ec;
-  --color-surface: #fffdf9;
-  --color-raised: #ede6dc;
-  --color-ink: #11211f;
-  --color-soft: #4b5b58;
-  --color-faint: #8b9693;
-  --color-line: #11211f;
+  --color-surface: #fcfaf8;
+  --color-raised: #e5e3dd;
+  --color-ink: #091c1c;
+  --color-soft: #4b5856;
+  --color-faint: #8b928e;
+  --color-line: #091c1c;
   --color-accent: #0e4f4b;
   --color-accent2: #e2774b;
-  --color-accent3: #f3d3bb;
-  --color-mint: #d7e8e2;
-  --color-deep: #0a3532;
+  --color-accent3: #efc8b5;
+  --color-mint: #d8ddd7;
+  --color-deep: #0a3936;
   --color-on-accent: #f6f2ec;
   --color-good: #2f7d5b;
   --color-warn: #c98a1e;
@@ -29,6 +29,6 @@
 
 :root {
   color-scheme: light;
-  --display-weight: 600;
+  --display-weight: 650;
   --display-tracking: -0.035em;
 }

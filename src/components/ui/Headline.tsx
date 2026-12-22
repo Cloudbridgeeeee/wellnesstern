@@ -3,7 +3,11 @@
  * With `split`, every word rises out of a mask in sequence (used for page titles).
  */
 export function Headline({ text, split }: { text: string; split?: boolean }) {
-  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean)
+  // Keep punctuation that follows a marked phrase with it, so a lone full stop never wraps onto its own line.
+  const parts = text
+    .replace(/\*([^*]+)\*([.,!?;:]+)/g, '*$1$2*')
+    .split(/(\*[^*]+\*)/g)
+    .filter(Boolean)
   let i = 0
   const words = (s: string) =>
     split

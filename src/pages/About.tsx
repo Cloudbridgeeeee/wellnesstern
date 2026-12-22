@@ -1,15 +1,14 @@
 import { business } from '../config/business'
-import { Cta, PageHeader, Roadmap, Team } from '../components/marketing/Sections'
+import { Cta, founderNames, PageHeader, Roadmap, Team } from '../components/marketing/Sections'
 import { Section } from '../components/ui/Section'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 
 export default function About() {
   const s = business.story
-  const [f, c] = business.founders
-  useDocumentMeta('About', `${business.name} was founded by ${f!.name} and ${c!.name}.`)
+  useDocumentMeta('About', `${business.name} was founded by ${founderNames()}.`)
   return (
     <>
-      <PageHeader eyebrow="About us" title={s.heading} intro={`Founded by ${f!.name} (${f!.role}) and ${c!.name} (${c!.role}).`} />
+      <PageHeader eyebrow="About us" title={s.heading} intro={`Founded by ${business.founders.filter((p) => /founder/i.test(p.role)).map((p) => `${p.name} (${p.role})`).join(', ')}.`} />
       <Section tight>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div className="space-y-6">

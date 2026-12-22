@@ -26,6 +26,14 @@ export type HeroVisual =
   | 'feedback' // themes clustering from comments
   | 'ledger' // budget vs actual
   | 'compare' // two versions with changes highlighted
+  | 'reconcile' // three record sources being matched, with a gap flagged
+  | 'zones' // a service-area map with zones ranked by suspected loss
+  | 'flood' // rainfall over a city grid with risk cells and an inspection list
+  | 'learning' // a procedure turning into lessons, with learner mastery
+  | 'yield' // satellite field grid with crop vigour and district yield forecasts
+  | 'river' // a river gauge rising toward warning levels, with community alerts
+
+export type Look = 'immersive' | 'editorial' | 'bento' | 'graphic' | 'scenic'
 
 export interface Theme {
   mode: 'dark' | 'light'
@@ -64,7 +72,13 @@ export interface Theme {
   nav: 'pill' | 'bar' | 'minimal'
   card: 'glass' | 'outline' | 'solid'
   logo: 'tile' | 'drop' | 'ring' | 'stack' | 'spark' | 'arch' | 'wave' | 'hex' | 'leaf' | 'bolt' | 'frame' | 'knot'
+  /** Custom cursor style: outlined ring, difference-blend ring, or soft glow */
+  cursor: 'ring' | 'blend' | 'glow'
+  /** Route-change transition */
+  transition: 'curtain' | 'wipe' | 'shutter'
   /** Home page section order. Keys of HomeSection. */
+  /** Art direction: decides the hero, nav, section styling, motion, cursor and route transition */
+  look: Look
   order: HomeSection[]
 }
 
@@ -208,6 +222,24 @@ export interface WorkspaceConfig {
   report: { title: string; sections: string[] }
 }
 
+/** Site-specific headings and small illustrations used by the marketing sections. */
+export interface SiteCopy {
+  /** Messy file names shown in the problem illustration (about six) */
+  files: string[]
+  /** Folder path printed above the messy files */
+  filesPath: string
+  featuresTitle: string
+  workflowTitle: string
+  customersTitle: string
+  pricingTitle: string
+  ctaTitle: string
+  ctaBody: string
+  footerTitle: string
+  footerBody: string
+  productTitle: string
+  productIntro: string
+}
+
 export interface Business {
   slug: string
   name: string
@@ -218,6 +250,7 @@ export interface Business {
   description: string
   /** Optional sector note shown on the home page and in the footer */
   sectorNote?: string
+  copy: SiteCopy
   theme: Theme
   founders: Person[]
   hero: {

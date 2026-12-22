@@ -61,14 +61,9 @@ export function Stats() {
 }
 
 /* ---------- Problem ---------- */
-const messyFiles = [
-  { name: 'wave_spec_FINAL.pdf', tilt: -4, tone: 'bg-surface' },
-  { name: 'wave_spec_FINAL (2).pdf', tilt: 3, tone: 'bg-surface' },
-  { name: 'RE: RE: new battery??', tilt: -2, tone: 'bg-accent3/70' },
-  { name: 'cert_silicone_2023.jpg', tilt: 5, tone: 'bg-surface' },
-  { name: 'descriptions_USE_THIS_ONE.docx', tilt: -3, tone: 'bg-mint' },
-  { name: 'retailer_template_old.xlsx', tilt: 2, tone: 'bg-surface' },
-]
+const TILTS = [-4, 3, -2, 5, -3, 2, -1, 4]
+const TONES = ['bg-surface', 'bg-surface', 'bg-accent3/70', 'bg-surface', 'bg-mint', 'bg-surface', 'bg-accent3/70', 'bg-surface']
+const messyFiles = b.copy.files.map((name, i) => ({ name, tilt: TILTS[i % TILTS.length]!, tone: TONES[i % TONES.length]! }))
 
 export function Problem() {
   const p = b.problem
@@ -85,7 +80,7 @@ export function Problem() {
           </div>
           <div className="reveal reveal-right relative min-h-[320px]" aria-hidden>
             <div className="absolute inset-0 rounded-card border border-dashed hairline" />
-            <p className="absolute left-5 top-4 font-mono text-[0.7rem] text-faint">/shared/products/wave/</p>
+            <p className="absolute left-5 top-4 font-mono text-[0.7rem] text-faint">{b.copy.filesPath}</p>
             <div className="stagger relative flex h-full flex-wrap content-center items-center justify-center gap-3 px-6 py-14">
               {messyFiles.map((f) => (
                 <span
@@ -100,7 +95,7 @@ export function Problem() {
           </div>
         </div>
 
-        <ol className="mt-20 grid gap-x-10 md:grid-cols-3">
+        <ol className={cn('mt-20 grid gap-x-10 gap-y-10', p.points.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : p.points.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {p.points.map((pt, i) => (
             <li key={pt.title} className="reveal border-t pt-6 hairline" style={d(i * 110)}>
               <span className="font-mono text-xs text-accent2">0{i + 1}</span>
@@ -148,7 +143,7 @@ export function Solution() {
 /* ---------- Features: an auto-advancing explorer ---------- */
 const STATUS_STYLE = {
   'In the demo': 'bg-good/10 text-good',
-  Pilot: 'bg-accent3/70 text-[#8a3f1d]',
+  Pilot: 'bg-accent3/80 text-ink',
   Roadmap: 'bg-ink/6 text-soft',
 } as const
 
@@ -175,7 +170,7 @@ export function Features({ full }: { full?: boolean }) {
   }
 
   return (
-    <Section id="features" eyebrow="What it does" title={`Five jobs, done in *one place*.`} intro={b.description}>
+    <Section id="features" eyebrow="What it does" title={b.copy.featuresTitle} intro={b.description}>
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="reveal" role="tablist" aria-label="Features">
           {b.features.map((x, k) => (
@@ -290,8 +285,8 @@ export function Workflow() {
 
   const n = b.steps.length
   return (
-    <Section id="how" eyebrow="How it works" title={`From supplier PDF to *approved export* in ${n} steps.`}>
-      <ol ref={ref} className="relative grid gap-12 lg:grid-cols-4 lg:gap-8">
+    <Section id="how" eyebrow="How it works" title={b.copy.workflowTitle}>
+      <ol ref={ref} className={cn('relative grid gap-12 lg:gap-8', n === 5 ? 'lg:grid-cols-5' : n === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
         <span className="absolute left-[1.15rem] top-2 bottom-2 w-px bg-ink/10 lg:left-0 lg:right-0 lg:top-[1.15rem] lg:bottom-auto lg:h-px lg:w-auto" aria-hidden />
         <span
           className="absolute left-[1.15rem] top-2 w-px origin-top bg-accent2 lg:hidden"
@@ -327,7 +322,7 @@ export function Showcase() {
   const w = b.workspace
   const records = useMemo(() => makeRecords(w, b.slug, 24), [])
   const series = useMemo(() => makeSeries(w, b.slug, 12, 4), [])
-  const tabs = ['Review queue', 'Releases', `${w.entity.singular} detail`]
+  const tabs = ['Review queue', 'Trends', `${w.entity.singular} detail`]
   const [tab, setTab] = useState(0)
   const pending = records.filter((r) => r.finding.state === 'pending').slice(0, 5)
   const rec = records.find((r) => w.metrics.some((m) => isFlagged(m, r.metrics[m.key]!))) ?? records[0]!
@@ -537,8 +532,8 @@ export function Aws({ compact }: { compact?: boolean }) {
 /* ---------- Customers ---------- */
 export function Customers() {
   return (
-    <Section id="customers" eyebrow="Who it is for" title={`For the people who *move the product*.`}>
-      <div className="grid gap-5 lg:grid-cols-3">
+    <Section id="customers" eyebrow="Who it is for" title={b.copy.customersTitle}>
+      <div className={cn('grid gap-5', b.customers.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2')}>
         {b.customers.map((c, i) => (
           <article
             key={c.id}
@@ -709,7 +704,7 @@ export function PricingTable() {
 
 export function Pricing() {
   return (
-    <Section id="pricing" eyebrow="Pricing" title={`Priced by the products you *manage*.`} align="center">
+    <Section id="pricing" eyebrow="Pricing" title={b.copy.pricingTitle} align="center">
       <PricingTable />
     </Section>
   )
@@ -778,11 +773,17 @@ export function Team({ heading = true }: { heading?: boolean }) {
       id="team"
       eyebrow="The team"
       title="Founded in Nigeria by people who have *done the work*."
-      intro={`${lead!.name} (${lead!.role}) and ${co!.name} (${co!.role}) started ${b.name} after seeing the problem first-hand.`}
+      intro={`${founderNames(true)} started ${b.name} after seeing the problem first-hand.`}
     >
       {content}
     </Section>
   )
+}
+
+/** "A, B and C" for everyone whose role names them as a founder, optionally with roles. */
+export function founderNames(withRoles = false) {
+  const names = b.founders.filter((p) => /founder/i.test(p.role)).map((p) => (withRoles ? `${p.name} (${p.role})` : p.name))
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] ?? ''
 }
 
 /* ---------- Roadmap ---------- */
@@ -876,9 +877,9 @@ export function Cta() {
         <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <h2 className="display max-w-2xl text-4xl text-ink sm:text-[3.4rem]">
-              <Headline text="Start with one range. See the *difference* in weeks." />
+              <Headline text={b.copy.ctaTitle} />
             </h2>
-            <p className="mt-6 max-w-lg text-lg text-soft">We set up a focused pilot with your team, on your own spec sheets and certificates.</p>
+            <p className="mt-6 max-w-lg text-lg text-soft">{b.copy.ctaBody}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <ButtonLink to="/contact?type=demo" size="lg" arrow>

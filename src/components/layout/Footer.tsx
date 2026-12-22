@@ -36,8 +36,8 @@ export function Footer() {
       <Container className="relative pt-20">
         <div className="grid gap-14 border-b border-on-accent/12 pb-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <h2 className="display max-w-xl text-4xl sm:text-5xl">Put every product on one record.</h2>
-            <p className="mt-5 max-w-md text-on-accent/70">Start with one product range. We set it up with your team, on your documents, in a few weeks.</p>
+            <h2 className="display max-w-xl text-4xl sm:text-5xl">{business.copy.footerTitle}</h2>
+            <p className="mt-5 max-w-md text-on-accent/70">{business.copy.footerBody}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink to="/contact?type=demo" variant="light" size="lg" arrow>
                 Book a demo
@@ -80,7 +80,7 @@ export function Footer() {
         </div>
       </Container>
       <div className="pointer-events-none select-none overflow-hidden leading-[0.8]" aria-hidden>
-        <p className="translate-y-[18%] text-center text-[13.4vw] font-semibold tracking-[-0.06em] text-on-accent/[0.06]">{business.name}</p>
+        <p className="translate-y-[18%] text-center font-semibold tracking-[-0.06em] text-on-accent/[0.06]" style={{ fontSize: `${Math.min(13.4, 150 / business.name.length).toFixed(2)}vw` }}>{business.name}</p>
       </div>
     </footer>
   )

@@ -6,7 +6,7 @@ export default function Product() {
   useDocumentMeta('Product', `${business.name} features: ${business.features.map((f) => f.title).join(', ')}.`)
   return (
     <>
-      <PageHeader eyebrow="Product" title={`Every product, on *one record*.`} intro="Read supplier documents, keep one versioned record per SKU, check it is complete, and send only approved data to the channels you sell through." />
+      <PageHeader eyebrow="Product" title={business.copy.productTitle} intro={business.copy.productIntro} />
       <Features full />
       <Showcase />
       <Cta />
